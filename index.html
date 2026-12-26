@@ -1,0 +1,1330 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>La Pause Popo 🚽</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        /* Bleu pastel */
+        --bleu-tres-clair: #e3f4fd;
+        --bleu-clair: #bfe6f8;
+        --bleu-pastel: #9fd3f2;
+        --bleu-profond: #2e5a7b;
+        --bleu-texte: #1f425c;
+
+        /* Couleur complémentaire du bleu : pêche / corail pastel */
+        --peche-clair: #ffd3bd;
+        --peche: #ffb59e;
+        --corail: #ff8f6b;
+        --corail-texte: #5b2a1a;
+
+        --blanc: #ffffff;
+        --ombre-carte: 0 24px 60px rgba(46, 90, 123, 0.22);
+        --ombre-bouton: 0 10px 24px rgba(255, 143, 107, 0.38);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+      }
+
+      body {
+        font-family: "Quicksand", "Segoe UI", system-ui, -apple-system, sans-serif;
+        color: var(--bleu-texte);
+        /* Salle de bain : carrelage bleu pastel, joints blancs très doux */
+        background:
+          radial-gradient(ellipse 90% 55% at 85% -10%, rgba(255, 213, 189, 0.85), rgba(255, 213, 189, 0) 60%),
+          radial-gradient(ellipse 80% 60% at 8% 108%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 60%),
+          linear-gradient(rgba(255, 255, 255, 0.38) 2px, rgba(255, 255, 255, 0) 2px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.38) 2px, rgba(255, 255, 255, 0) 2px),
+          linear-gradient(165deg, var(--bleu-tres-clair) 0%, var(--bleu-clair) 45%, var(--bleu-pastel) 100%);
+        background-size: auto, auto, 54px 54px, 54px 54px, auto;
+        background-attachment: fixed;
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding:
+          calc(18px + env(safe-area-inset-top, 0px)) 16px
+          calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      /* ---------- Décor : nuages doux et bulles ---------- */
+      .nuage {
+        position: fixed;
+        background: rgba(255, 255, 255, 0.75);
+        border-radius: 999px;
+        filter: blur(2px);
+        pointer-events: none;
+        z-index: 0;
+      }
+      .nuage::before,
+      .nuage::after {
+        content: "";
+        position: absolute;
+        background: inherit;
+        border-radius: 50%;
+      }
+      .nuage-1 {
+        width: 220px;
+        height: 56px;
+        top: 9%;
+        left: -60px;
+        opacity: 0.8;
+      }
+      .nuage-1::before {
+        width: 90px;
+        height: 90px;
+        top: -48px;
+        left: 36px;
+      }
+      .nuage-1::after {
+        width: 64px;
+        height: 64px;
+        top: -32px;
+        left: 110px;
+      }
+      .nuage-2 {
+        width: 280px;
+        height: 64px;
+        bottom: 12%;
+        right: -90px;
+        opacity: 0.65;
+      }
+      .nuage-2::before {
+        width: 110px;
+        height: 110px;
+        top: -58px;
+        left: 52px;
+      }
+      .nuage-2::after {
+        width: 76px;
+        height: 76px;
+        top: -38px;
+        left: 150px;
+      }
+      .nuage-3 {
+        width: 150px;
+        height: 40px;
+        top: 22%;
+        right: 6%;
+        opacity: 0.5;
+      }
+      .nuage-3::before {
+        width: 62px;
+        height: 62px;
+        top: -34px;
+        left: 26px;
+      }
+      .nuage-3::after {
+        width: 44px;
+        height: 44px;
+        top: -22px;
+        left: 78px;
+      }
+
+      .bulle {
+        position: fixed;
+        border-radius: 50%;
+        background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.18) 62%);
+        border: 1px solid rgba(255, 255, 255, 0.55);
+        pointer-events: none;
+        z-index: 0;
+        animation: flotter 9s ease-in-out infinite;
+      }
+      .bulle-1 { width: 34px; height: 34px; top: 18%; left: 12%; }
+      .bulle-2 { width: 20px; height: 20px; top: 64%; left: 7%; animation-delay: -3s; }
+      .bulle-3 { width: 26px; height: 26px; top: 74%; right: 11%; animation-delay: -5.5s; }
+      .bulle-4 { width: 14px; height: 14px; top: 30%; right: 20%; animation-delay: -1.5s; }
+
+      @keyframes flotter {
+        0%, 100% { transform: translateY(0) rotate(-4deg); }
+        50% { transform: translateY(-14px) rotate(5deg); }
+      }
+
+      /* Petits emojis de salle de bain, discrets, dans les coins */
+      .emoji-flottant {
+        position: fixed;
+        z-index: 0;
+        pointer-events: none;
+        opacity: 0.6;
+        animation: flotter 8s ease-in-out infinite;
+      }
+      .emoji-1 { top: 7%; left: 5%; font-size: 34px; }
+      .emoji-2 { top: 13%; right: 6%; font-size: 28px; animation-delay: -2.5s; }
+      .emoji-3 { bottom: 8%; left: 7%; font-size: 26px; animation-delay: -5s; }
+      .emoji-4 { bottom: 14%; right: 5%; font-size: 36px; animation-delay: -1.2s; }
+
+      /* ---------- Carte centrale ---------- */
+      .carte {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 460px;
+        background: rgba(255, 255, 255, 0.78);
+        -webkit-backdrop-filter: blur(18px) saturate(1.3);
+        backdrop-filter: blur(18px) saturate(1.3);
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        border-radius: 34px;
+        box-shadow: var(--ombre-carte);
+        padding: 28px 22px 24px;
+        text-align: center;
+      }
+
+      .badge-toilette {
+        width: 68px;
+        height: 68px;
+        margin: 0 auto 14px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 36px;
+        line-height: 1;
+        background: radial-gradient(circle at 35% 32%, var(--peche-clair), var(--peche) 55%, var(--corail));
+        box-shadow:
+          0 0 0 9px rgba(255, 181, 158, 0.28),
+          0 0 0 19px rgba(255, 181, 158, 0.14),
+          0 12px 26px rgba(255, 143, 107, 0.4);
+      }
+
+      h1 {
+        margin: 0 0 6px;
+        font-size: clamp(2rem, 9vw, 2.55rem);
+        line-height: 1.05;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+        color: var(--bleu-texte);
+      }
+
+      .sous-titre {
+        margin: 0 auto 22px;
+        max-width: 30ch;
+        font-size: 1.02rem;
+        line-height: 1.35;
+        font-weight: 600;
+        color: var(--bleu-profond);
+        opacity: 0.85;
+      }
+
+      /* ---------- Les 3 cartes-jeux (grandes, au pouce) ---------- */
+      .boutons {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .bouton {
+        appearance: none;
+        border: none;
+        cursor: pointer;
+        width: 100%;
+        min-height: 96px;
+        padding: 16px 18px;
+        border-radius: 26px;
+        background: linear-gradient(120deg, var(--peche-clair) 0%, var(--peche) 48%, var(--corail) 118%);
+        color: var(--corail-texte);
+        font-family: inherit;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        text-align: left;
+        box-shadow:
+          0 7px 0 rgba(194, 78, 46, 0.45),
+          var(--ombre-bouton),
+          inset 0 1px 0 rgba(255, 255, 255, 0.65);
+        transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+      }
+
+      .bouton:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.04);
+        box-shadow:
+          0 9px 0 rgba(194, 78, 46, 0.45),
+          0 16px 32px rgba(255, 143, 107, 0.45),
+          inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      }
+
+      /* Bel enfoncement au toucher, comme un gros bouton de chasse d'eau */
+      .bouton:active {
+        transform: translateY(6px) scale(0.995);
+        box-shadow:
+          0 1px 0 rgba(194, 78, 46, 0.45),
+          0 4px 12px rgba(255, 143, 107, 0.4),
+          inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      }
+
+      .bouton:focus-visible {
+        outline: 3px solid var(--bleu-profond);
+        outline-offset: 3px;
+      }
+
+      .bouton .icone {
+        flex: 0 0 auto;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.82);
+        box-shadow: inset 0 -3px 0 rgba(194, 78, 46, 0.18);
+        display: grid;
+        place-items: center;
+        font-size: 31px;
+        line-height: 1;
+      }
+
+      .bouton .textes {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .bouton .nom {
+        font-size: 1.28rem;
+        font-weight: 700;
+        line-height: 1.15;
+      }
+
+      .bouton .accroche {
+        font-size: 0.94rem;
+        font-weight: 600;
+        line-height: 1.3;
+        opacity: 0.85;
+      }
+
+      .bouton .fleche {
+        flex: 0 0 auto;
+        font-size: 2.1rem;
+        font-weight: 700;
+        line-height: 1;
+        opacity: 0.75;
+        transition: transform 0.15s ease;
+      }
+
+      .bouton:hover .fleche {
+        transform: translateX(4px);
+      }
+
+      .pied {
+        margin: 20px 0 0;
+        font-size: 0.96rem;
+        font-weight: 700;
+        color: var(--bleu-profond);
+      }
+
+      /* ---------- Jeux plein écran (boutons 1, 2 et 3) ---------- */
+      body.jeu-ouvert {
+        overflow: hidden;
+        touch-action: none;
+        overscroll-behavior: none;
+      }
+
+      .jeu-plein-ecran {
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        background: #8ed1ff;
+      }
+
+      .jeu-plein-ecran[hidden] {
+        display: none;
+      }
+
+      .jeu-plein-ecran iframe {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        /* Les gestes tactiles vont au jeu, pas au défilement/zoom de la page */
+        touch-action: none;
+      }
+
+      /* Flappy Toilet : jeu intégré dans la page (canvas ci-dessous),
+         avec une zone de tape plein écran par-dessus, sous le bouton
+         « ← Menu ». Sur iPhone, les tapes se perdaient avant d'atteindre
+         le jeu dans son iframe ; ici tout est dans le même document,
+         donc une tape au centre fait toujours voler la toilette. */
+      .jeu-plein-ecran.jeu-2:not([hidden]) {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      #flappy-canvas {
+        display: block;
+        height: 100%;
+        max-width: 100%;
+        aspect-ratio: 9 / 16;
+        border-radius: 8px;
+        image-rendering: pixelated;
+        touch-action: none;
+      }
+      .zone-tape-flappy {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        appearance: none;
+        border: 0;
+        margin: 0;
+        padding: 0;
+        background: transparent;
+        color: transparent;
+        font: inherit;
+        touch-action: none;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .zone-tape-flappy:focus {
+        outline: none;
+      }
+
+      .zone-tape-flappy:focus-visible {
+        outline: 3px solid #ffffff;
+        outline-offset: -3px;
+      }
+
+      .retour-menu {
+        position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: calc(104px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        z-index: 11;
+        appearance: none;
+        cursor: pointer;
+        min-height: 40px;
+        padding: 8px 18px;
+        border-radius: 999px;
+        border: 2px solid rgba(255, 255, 255, 0.55);
+        background: rgba(0, 0, 0, 0.4);
+        color: #ffffff;
+        font-family: inherit;
+        font-size: 0.92rem;
+        font-weight: 700;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .retour-menu:active {
+        background: rgba(255, 255, 255, 0.35);
+      }
+
+      .retour-menu:focus-visible {
+        outline: 3px solid #ffffff;
+        outline-offset: 2px;
+      }
+
+      @media (min-width: 700px) {
+        .retour-menu {
+          bottom: calc(32px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        }
+      }
+
+      /* Jeu 2 (Flappy Toilet) : fond sombre du jeu, retour en haut à gauche
+         pour ne pas gêner les tapes qui font voler le toilette */
+      .jeu-plein-ecran.jeu-2 {
+        background: #1d2b3a;
+      }
+
+      .retour-menu.retour-menu-haut {
+        left: calc(14px + env(safe-area-inset-left, 0px));
+        top: calc(14px + env(safe-area-inset-top, 0px));
+        bottom: auto;
+        transform: none;
+      }
+
+      /* Jeu 3 (Toilet Ninja) : fond carrelage du jeu, retour en haut au
+         centre pour ne gêner ni le score (haut à gauche), ni les vies
+         (haut à droite), ni les balayages du doigt */
+      .jeu-plein-ecran.jeu-3 {
+        background: #1b4a63;
+      }
+
+      .retour-menu.retour-menu-haut-centre {
+        top: calc(14px + env(safe-area-inset-top, 0px));
+        bottom: auto;
+      }
+
+      @media (max-width: 480px) {
+        .carte {
+          padding: 24px 18px 20px;
+          border-radius: 30px;
+        }
+        .bouton {
+          min-height: 92px;
+          padding: 14px 16px;
+          gap: 14px;
+        }
+        .bouton .icone {
+          width: 56px;
+          height: 56px;
+          font-size: 29px;
+        }
+      }
+
+      /* Petits écrans en hauteur : tout doit tenir sans défilement */
+      @media (max-height: 720px) {
+        .carte {
+          padding-top: 20px;
+          padding-bottom: 18px;
+        }
+        .badge-toilette {
+          width: 54px;
+          height: 54px;
+          font-size: 29px;
+          margin-bottom: 10px;
+        }
+        h1 {
+          font-size: 1.9rem;
+        }
+        .sous-titre {
+          margin-bottom: 16px;
+          font-size: 0.97rem;
+        }
+        .boutons {
+          gap: 11px;
+        }
+        .bouton {
+          min-height: 80px;
+          padding-top: 12px;
+          padding-bottom: 12px;
+        }
+        .bouton .icone {
+          width: 50px;
+          height: 50px;
+          font-size: 26px;
+        }
+        .pied {
+          margin-top: 15px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .bulle,
+        .emoji-flottant {
+          animation: none;
+        }
+        .bouton,
+        .bouton .fleche {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="nuage nuage-1" aria-hidden="true"></div>
+    <div class="nuage nuage-2" aria-hidden="true"></div>
+    <div class="nuage nuage-3" aria-hidden="true"></div>
+    <div class="bulle bulle-1" aria-hidden="true"></div>
+    <div class="bulle bulle-2" aria-hidden="true"></div>
+    <div class="bulle bulle-3" aria-hidden="true"></div>
+    <div class="bulle bulle-4" aria-hidden="true"></div>
+    <div class="emoji-flottant emoji-1" aria-hidden="true">🧻</div>
+    <div class="emoji-flottant emoji-2" aria-hidden="true">🫧</div>
+    <div class="emoji-flottant emoji-3" aria-hidden="true">🫧</div>
+    <div class="emoji-flottant emoji-4" aria-hidden="true">🧻</div>
+
+    <main class="carte">
+      <div class="badge-toilette" aria-hidden="true">🚽</div>
+      <h1>La Pause Popo</h1>
+      <p class="sous-titre">Tu as scanné, tu es installé… choisis ton jeu&nbsp;!</p>
+
+      <div class="boutons">
+        <button class="bouton" type="button" id="bouton-1">
+          <span class="icone" aria-hidden="true">🏎️</span>
+          <span class="textes">
+            <span class="nom">Toilet Kart 3D</span>
+            <span class="accroche">La course de cuvettes la plus folle</span>
+          </span>
+          <span class="fleche" aria-hidden="true">›</span>
+        </button>
+
+        <button class="bouton" type="button" id="bouton-2">
+          <span class="icone" aria-hidden="true">🪽</span>
+          <span class="textes">
+            <span class="nom">Flappy Toilet</span>
+            <span class="accroche">Tape pour voler entre les tuyaux</span>
+          </span>
+          <span class="fleche" aria-hidden="true">›</span>
+        </button>
+
+        <button class="bouton" type="button" id="bouton-3">
+          <span class="icone" aria-hidden="true">🥷</span>
+          <span class="textes">
+            <span class="nom">Toilet Ninja</span>
+            <span class="accroche">Tranche tout, évite les bombes</span>
+          </span>
+          <span class="fleche" aria-hidden="true">›</span>
+        </button>
+      </div>
+
+      <p class="pied">🧻 Et n'oublie pas de tirer la chasse en partant&nbsp;!</p>
+    </main>
+
+    <!-- Jeu du bouton 1, en plein écran par-dessus la page -->
+    <div class="jeu-plein-ecran" id="jeu-1" hidden>
+      <iframe id="jeu-1-cadre" title="Toilet Kart 3D" allow="autoplay"></iframe>
+      <button class="retour-menu" type="button" id="retour-menu">← Menu</button>
+    </div>
+
+    <!-- Jeu du bouton 2, en plein écran par-dessus la page.
+         Retour en haut à gauche : le jeu se joue en touchant l'écran. -->
+    <div class="jeu-plein-ecran jeu-2" id="jeu-2" hidden>
+      <!-- Flappy Toilet intégré directement dans la page, sans iframe :
+           sur iPhone, les tapes n'arrivaient pas jusqu'au jeu. -->
+      <canvas id="flappy-canvas" width="360" height="640" aria-label="Flappy Toilet"></canvas>
+      <button
+        class="zone-tape-flappy"
+        id="zone-tape-flappy"
+        type="button"
+        aria-label="Toucher pour voler"
+      ></button>
+      <button class="retour-menu retour-menu-haut" type="button" id="retour-menu-2">← Menu</button>
+    </div>
+
+    <!-- Jeu du bouton 3, en plein écran par-dessus la page.
+         Retour en haut au centre : score à gauche, vies à droite,
+         et le jeu se joue en balayant le doigt sur tout l'écran. -->
+    <div class="jeu-plein-ecran jeu-3" id="jeu-3" hidden>
+      <iframe id="jeu-3-cadre" title="Toilet Ninja" allow="autoplay"></iframe>
+      <button class="retour-menu retour-menu-haut-centre" type="button" id="retour-menu-3">← Menu</button>
+    </div>
+
+    <script>
+      // ============================================================
+      //  RACCORDEMENT DES BOUTONS
+      //  Bouton 1 : Toilet Kart 3D, bouton 2 : Flappy Toilet,
+      //  bouton 3 : Toilet Ninja. Kart et Ninja sont isolés chacun
+      //  dans une iframe plein écran ; Flappy est intégré directement
+      //  dans la page pour que les tapes iPhone arrivent au jeu.
+      // ============================================================
+
+      // ----- Code 1 : Toilet Kart 3D (page autonome, telle quelle) -----
+      var CODE_JEU_1 = `<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Toilet Kart 3D</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark;--bg:#8ed1ff;--fg:#fff}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{display:block;width:100%;height:100%}
+#hud{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;display:flex;justify-content:space-between;padding:8px 14px;font-weight:800;font-size:18px;text-shadow:0 2px 0 #000;pointer-events:none}
+#msg{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:64px;font-weight:900;text-shadow:0 4px 0 #000;text-align:center;pointer-events:none}
+#msg small{font-size:18px;display:block;margin-top:8px}
+#ctl{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;padding:0 14px}
+#ctl div{display:flex;gap:12px}
+#ctl button{width:78px;height:78px;border-radius:50%;border:3px solid #fff8;background:#0006;color:#fff;font-size:28px;touch-action:none}
+#ctl button:active{background:#fff5}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="hud"><span id="hl"></span><span id="hp"></span><span id="hs"></span></div>
+<div id="msg"></div>
+<div id="ctl"><div><button id="bl">◀</button><button id="br">▶</button></div><div><button id="bb">🛑</button><button id="bg">💨</button></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>
+<script>
+const $=id=>document.getElementById(id),cv=$('c');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true}),sc=new THREE.Scene();
+sc.background=new THREE.Color(0x8ed1ff);sc.fog=new THREE.Fog(0x8ed1ff,700,3600);
+const cam=new THREE.PerspectiveCamera(70,1,5,8000);
+sc.add(new THREE.HemisphereLight(0xffffff,0x557755,.95));
+const sun=new THREE.DirectionalLight(0xffffff,.7);sun.position.set(300,600,200);sc.add(sun);
+function rs(){R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.setSize(cv.clientWidth,cv.clientHeight,false);cam.aspect=cv.clientWidth/cv.clientHeight;cam.updateProjectionMatrix()}
+addEventListener('resize',rs);rs();
+const N=260,TW=190,pts=[];
+for(let i=0;i<N;i++){const t=i/N*Math.PI*2,r=1+.22*Math.sin(2*t)+.1*Math.cos(3*t);pts.push({x:Math.cos(t)*r*1500,y:Math.sin(t)*r*950})}
+function nrm(i){const a=pts[(i+1)%N],b=pts[(i-1+N)%N],dx=a.x-b.x,dy=a.y-b.y,l=Math.hypot(dx,dy);return{x:-dy/l,y:dx/l}}
+// ---------- décor ----------
+const gnd=new THREE.Mesh(new THREE.PlaneGeometry(12000,12000),new THREE.MeshLambertMaterial({color:0x3a8f3a}));
+gnd.rotation.x=-Math.PI/2;sc.add(gnd);
+function ribbon(wd,y,cf){
+ const pos=[],col=[],idx=[];
+ for(let i=0;i<=N;i++){const j=i%N,n=nrm(j),p=pts[j],c=cf(i);
+  pos.push(p.x+n.x*wd/2,y,p.y+n.y*wd/2,p.x-n.x*wd/2,y,p.y-n.y*wd/2);col.push(...c,...c);
+  if(i<N){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2)}}
+ const gm=new THREE.BufferGeometry();
+ gm.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+ gm.setAttribute('color',new THREE.Float32BufferAttribute(col,3));gm.setIndex(idx);
+ sc.add(new THREE.Mesh(gm,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide})))}
+ribbon(TW+36,1,i=>(i>>1)%2?[1,1,1]:[.92,.15,.15]);
+ribbon(TW,2,()=>[.33,.35,.39]);
+ribbon(6,3,i=>(i>>1)%2?[.85,.85,.85]:[.33,.35,.39]);
+(function(){ // ligne de départ
+ const c=document.createElement('canvas');c.width=2;c.height=10;const x=c.getContext('2d');
+ for(let j=0;j<10;j++)for(let i=0;i<2;i++){x.fillStyle=(i+j)%2?'#000':'#fff';x.fillRect(i,j,1,1)}
+ const t=new THREE.CanvasTexture(c);t.magFilter=THREE.NearestFilter;
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(16,TW),new THREE.MeshBasicMaterial({map:t}));
+ m.rotation.x=-Math.PI/2;const G=new THREE.Group();G.add(m);G.position.set(pts[0].x,4,pts[0].y);
+ G.rotation.y=-Math.atan2(pts[1].y-pts[N-1].y,pts[1].x-pts[N-1].x);sc.add(G)})();
+const tm=new THREE.MeshLambertMaterial({color:0x6b4a2b}),lm=new THREE.MeshLambertMaterial({color:0x1f7a2e});
+for(let i=0;i<110;i++){
+ const x=(Math.random()-.5)*5200,z=(Math.random()-.5)*3800;let m=1e9;
+ for(let j=0;j<N;j+=2)m=Math.min(m,Math.hypot(x-pts[j].x,z-pts[j].y));
+ if(m<TW+70)continue;
+ const t=new THREE.Group(),a=new THREE.Mesh(new THREE.CylinderGeometry(6,8,40,6),tm),b=new THREE.Mesh(new THREE.ConeGeometry(30,90,8),lm);
+ a.position.y=20;b.position.y=80;t.add(a,b);t.position.set(x,0,z);sc.add(t)}
+function spr(txt,sx,sy,font,stroke){
+ const c=document.createElement('canvas');c.width=256;c.height=128;const x=c.getContext('2d');
+ x.font=font;x.textAlign='center';x.textBaseline='middle';
+ if(stroke){x.lineWidth=8;x.strokeStyle='#000';x.strokeText(txt,128,64);x.fillStyle='#fff'}
+ x.fillText(txt,128,64);
+ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthTest:false}));
+ s.scale.set(sx,sy,1);return s}
+function toilet(c){
+ const G=new THREE.Group(),W=new THREE.MeshLambertMaterial({color:0xffffff}),C=new THREE.MeshLambertMaterial({color:c}),K=new THREE.MeshLambertMaterial({color:0x222222});
+ const bowl=new THREE.Mesh(new THREE.CylinderGeometry(15,10,16,20),W);bowl.scale.set(1.2,1,.95);bowl.position.set(10,18,0);G.add(bowl);
+ const seat=new THREE.Mesh(new THREE.TorusGeometry(13,2.5,8,20),C);seat.rotation.x=Math.PI/2;seat.scale.set(1.2,.95,1);seat.position.set(10,26.5,0);G.add(seat);
+ const tank=new THREE.Mesh(new THREE.BoxGeometry(10,22,26),W);tank.position.set(-12,28,0);G.add(tank);
+ const lid=new THREE.Mesh(new THREE.BoxGeometry(12,3,28),C);lid.position.set(-12,40,0);G.add(lid);
+ const ch=new THREE.Mesh(new THREE.BoxGeometry(54,6,30),C);ch.position.y=8;G.add(ch);
+ for(const sx of[-17,17])for(const sz of[-17,17]){const w=new THREE.Mesh(new THREE.CylinderGeometry(7,7,6,12),K);w.rotation.x=Math.PI/2;w.position.set(sx,6,sz);G.add(w)}
+ return G}
+// ---------- jeu ----------
+const COL=[0xffd400,0xff4d4d,0x4da6ff,0xc77dff],NAMES=['Toi','Bob','Lulu','Max'];
+const kms=COL.map((c,i)=>{const m=toilet(c);if(i){const l=spr(NAMES[i],70,35,'bold 56px system-ui',1);l.position.y=85;m.add(l)}sc.add(m);return m});
+const items=[];
+for(let i=20,j=0;i<N;i+=26,j++){const n=nrm(i),p=pts[i],l=j%2?50:-50;
+ const d=new THREE.Mesh(new THREE.CylinderGeometry(34,34,1,24),new THREE.MeshBasicMaterial({color:0xffe600}));
+ d.position.set(p.x+n.x*l,3.5,p.y+n.y*l);sc.add(d);
+ const s=spr('🧻',60,30,'90px serif');s.position.set(d.position.x,30,d.position.z);sc.add(s);
+ items.push({x:d.position.x,y:d.position.z,t:'b'})}
+for(let i=33;i<N;i+=39){const n=nrm(i),p=pts[i],l=((i*7)%90)-45;
+ const s=spr('💩',60,30,'90px serif');s.position.set(p.x+n.x*l,25,p.y+n.y*l);sc.add(s);
+ items.push({x:s.position.x,y:s.position.z,t:'h',cd:0,s})}
+const keys={},ui={l:0,r:0,g:0,b:0};
+let ks,state,tm0,raceT,done,doneAt,ca=0;
+function reset(){
+ ks=[];done=0;raceT=0;
+ for(let i=0;i<4;i++){
+  const idx=(N-3-(i>>1)*4+N)%N,lat=i%2?45:-45,p=pts[idx],n=nrm(idx),q=pts[(idx+1)%N];
+  ks.push({x:p.x+n.x*lat,y:p.y+n.y*lat,a:Math.atan2(q.y-p.y,q.x-p.x),v:0,idx,lap:0,boost:0,spin:0,fin:0,d:0,ai:i>0,mx:i?.88+Math.random()*.08:1,lane:(Math.random()-.5)*70,m:kms[i],n:NAMES[i]})}
+ items.forEach(it=>{if(it.t=='h')it.cd=0});
+ ca=ks[0].a;state='count';tm0=3.99}
+function near(k){
+ let best=1e18,bi=k.idx;
+ for(let d=-12;d<=12;d++){const j=(k.idx+d+N)%N,dx=k.x-pts[j].x,dy=k.y-pts[j].y,q=dx*dx+dy*dy;if(q<best){best=q;bi=j}}
+ if(k.idx>N*.75&&bi<N*.25){k.lap++;if(k.lap>3&&!k.fin)k.fin=++done}
+ else if(k.idx<N*.25&&bi>N*.75)k.lap--;
+ k.idx=bi;k.d=Math.sqrt(best)}
+function step(k,dt){
+ let st=0,gas=0,br=0;
+ if(k.ai||k.fin){
+  const j=(k.idx+8)%N,t=pts[j],n=nrm(j),tx=t.x+n.x*k.lane,ty=t.y+n.y*k.lane;
+  let da=Math.atan2(ty-k.y,tx-k.x)-k.a;da=Math.atan2(Math.sin(da),Math.cos(da));
+  st=Math.max(-1,Math.min(1,da*2.5));gas=1}
+ else{
+  st=(keys.ArrowRight||keys.d||ui.r?1:0)-(keys.ArrowLeft||keys.q||keys.a||ui.l?1:0);
+  gas=keys.ArrowUp||keys.w||keys.z||keys[' ']||ui.g;
+  br=keys.ArrowDown||keys.s||ui.b}
+ const off=k.d>TW/2,mx=(off?230:480)*k.mx*(k.boost>0?1.45:1);
+ if(k.spin>0){k.spin-=dt;k.a+=dt*12;k.v*=1-dt*2}
+ else{
+  if(gas)k.v+=(mx-k.v)*Math.min(1,dt*(k.boost>0?4:1.4));else k.v*=1-dt*.7;
+  if(br)k.v-=700*dt;
+  if(k.v<-120)k.v=-120;
+  if(off&&k.v>mx)k.v+=(mx-k.v)*Math.min(1,dt*4);
+  k.a+=st*dt*2.8*Math.max(-1,Math.min(1,k.v/180))}
+ k.boost-=dt;
+ k.x+=Math.cos(k.a)*k.v*dt;k.y+=Math.sin(k.a)*k.v*dt;
+ near(k);
+ for(const it of items){
+  if(it.cd>0)continue;
+  const dx=k.x-it.x,dy=k.y-it.y;
+  if(dx*dx+dy*dy<1600){
+   if(it.t=='b')k.boost=1.5;
+   else if(k.spin<=0){k.spin=.9;k.v*=.4;it.cd=6}}}}
+function score(k){return k.lap*N+k.idx}
+function pos(k){let p=1;for(const o of ks)if(o!==k&&(o.fin&&!k.fin||o.fin&&k.fin&&o.fin<k.fin||!o.fin&&!k.fin&&score(o)>score(k)))p++;return p}
+function bump(){
+ for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){
+  const a=ks[i],b=ks[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);
+  if(d<48&&d>0){const p=(48-d)/2,nx=dx/d,ny=dy/d;a.x-=nx*p;a.y-=ny*p;b.x+=nx*p;b.y+=ny*p;const v=(a.v+b.v)/2;a.v=a.v*.8+v*.2;b.v=b.v*.8+v*.2}}}
+let last=performance.now();
+function loop(now){
+ const dt=Math.min(.05,(now-last)/1000);last=now;
+ const m=$('msg');
+ if(state=='count'){tm0-=dt;m.innerHTML='🚽 TOILET KART<small>'+Math.ceil(tm0)+'</small>';if(tm0<=0)state='race'}
+ else{
+  raceT+=dt;
+  for(const k of ks)step(k,dt);
+  bump();
+  for(const it of items)if(it.cd>0)it.cd-=dt;
+  if(state=='race'&&ks[0].fin){state='done';doneAt=now}
+  if(state=='race')m.innerHTML=raceT<.9?'CHASSE !':'';
+  if(state=='done'){const q=ks[0].fin;m.innerHTML=(q==1?'🏆 1er !':'🏁 '+q+'e')+'<small>Touche pour rejouer</small>'}}
+ const p=ks[0];
+ $('hl').textContent='Tour '+Math.min(3,Math.max(1,p.lap))+'/3';
+ $('hp').textContent='Place '+pos(p)+'/4';
+ $('hs').textContent=Math.max(0,Math.round(p.v*.3))+' km/h';
+ for(const k of ks){k.m.position.set(k.x,3+(k.spin>0?Math.abs(Math.sin(raceT*14))*8:0),k.y);k.m.rotation.y=-k.a}
+ for(const it of items)if(it.s)it.s.visible=it.cd<=0;
+ let da=Math.atan2(Math.sin(p.a-ca),Math.cos(p.a-ca));ca+=da*Math.min(1,dt*5);
+ const fx=Math.cos(ca),fz=Math.sin(ca);
+ cam.position.set(p.x-fx*135,75,p.y-fz*135);
+ cam.lookAt(p.x+fx*70,22,p.y+fz*70);
+ const fv=70+Math.max(0,p.v)*.025+(p.boost>0?12:0);
+ if(Math.abs(cam.fov-fv)>.1){cam.fov+=(fv-cam.fov)*.2;cam.updateProjectionMatrix()}
+ R.render(sc,cam);requestAnimationFrame(loop)}
+addEventListener('keydown',e=>{keys[e.key.length>1?e.key:e.key.toLowerCase()]=1;if(e.key.startsWith('Arrow')||e.key==' ')e.preventDefault()});
+addEventListener('keyup',e=>{keys[e.key.length>1?e.key:e.key.toLowerCase()]=0});
+function bind(id,k){const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();ui[k]=1});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>ui[k]=0))}
+bind('bl','l');bind('br','r');bind('bg','g');bind('bb','b');
+document.addEventListener('pointerdown',()=>{if(state=='done'&&performance.now()-doneAt>1000)reset()});
+addEventListener('keydown',()=>{if(state=='done'&&performance.now()-doneAt>1000)reset()});
+reset();requestAnimationFrame(loop);
+<\/script></body></html>`;
+
+      // ----- Code 2 : Flappy Toilet -----
+      // Intégré directement dans la page, SANS iframe : sur iPhone, les
+      // tapes n'arrivaient pas jusqu'au jeu dans son iframe (« je peux
+      // pas cliquer »). Ici, la zone de tape plein écran et le jeu sont
+      // dans le même document, donc chaque tape fait voler la toilette.
+      // Le code du jeu est celui de Hugo, inchangé dans son principe ;
+      // seuls le canvas visé et le démarrage/arrêt de la boucle sont
+      // adaptés à l'intégration dans la page.
+      var flappy = (function () {
+        var c = document.getElementById("flappy-canvas");
+        var x = c.getContext("2d");
+        var W = 360, H = 640, G = 80, GAP = 160, PW = 64, BX = 90, BW = 48, BH = 40;
+        var st, y, vy, rot, pipes, score, parts, best = 0, gx = 0, fr = 0, dead = 0, flash = 0;
+        try { best = +localStorage.getItem("ft-best") || 0; } catch (e) {}
+
+        var ac;
+        function snd(f, d, r, type, v) {
+          try {
+            ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+            if (ac.state === "suspended") ac.resume();
+            var o = ac.createOscillator(), g = ac.createGain(), n = ac.currentTime;
+            o.type = type || "square";
+            o.frequency.setValueAtTime(f, n);
+            o.frequency.exponentialRampToValueAtTime(f * r, n + d);
+            g.gain.setValueAtTime(v || 0.05, n);
+            g.gain.exponentialRampToValueAtTime(0.001, n + d);
+            o.connect(g); g.connect(ac.destination); o.start(); o.stop(n + d);
+          } catch (e) {}
+        }
+
+        function reset() { y = H / 2 - 40; vy = 0; rot = 0; pipes = []; score = 0; parts = []; st = "ready"; }
+        reset();
+
+        function flap() {
+          if (st === "dead") { if (performance.now() - dead > 600) reset(); return; }
+          if (st === "ready") st = "play";
+          vy = -7.4; snd(520, 0.12, 1.6);
+          for (var i = 0; i < 4; i++) parts.push({ x: BX + 6, y: y + BH - 4, vx: -1 - Math.random() * 1.5, vy: Math.random() * 2 - 0.5, l: 1 });
+        }
+        function die() {
+          if (st === "dead") return;
+          st = "dead"; dead = performance.now(); flash = 1; snd(300, 0.5, 0.3, "sawtooth", 0.08);
+          if (score > best) { best = score; try { localStorage.setItem("ft-best", best); } catch (e) {} }
+        }
+
+        function step(dt) {
+          if (st !== "dead") gx = (gx + 2.6 * dt) % 80;
+          if (st === "ready") { y = H / 2 - 40 + Math.sin(fr / 12) * 8; }
+          else {
+            vy += 0.42 * dt; y += vy * dt;
+            rot = Math.max(-0.4, Math.min(1.2, vy / 10));
+            if (st === "play") {
+              for (var i = 0; i < pipes.length; i++) pipes[i].x -= 2.6 * dt;
+              if (!pipes.length || pipes[pipes.length - 1].x < W - 210) pipes.push({ x: W + 10, g: 80 + Math.random() * (H - G - GAP - 160), passed: 0 });
+              if (pipes[0].x < -100) pipes.shift();
+              var bx = BX + 6, by = y + 6, bw = BW - 12, bh = BH - 10;
+              for (var j = 0; j < pipes.length; j++) {
+                var p = pipes[j];
+                if (!p.passed && p.x + PW < BX) { p.passed = 1; score++; snd(880, 0.1, 1.5); }
+                if (bx + bw > p.x && bx < p.x + PW && (by < p.g || by + bh > p.g + GAP)) die();
+              }
+            }
+            if (y < 0) { y = 0; vy = 0; }
+            var fl = H - G - BH + 4;
+            if (y >= fl) { y = fl; vy = 0; die(); }
+          }
+          for (var k = 0; k < parts.length; k++) { var q = parts[k]; q.x += q.vx * dt; q.y += q.vy * dt; q.l -= 0.03 * dt; }
+          parts = parts.filter(function (q) { return q.l > 0; });
+          flash = Math.max(0, flash - 0.06 * dt);
+        }
+
+        function tx(s, px, py, sz) {
+          x.font = "bold " + sz + 'px "Courier New",monospace'; x.textAlign = "center";
+          x.lineWidth = 6; x.lineJoin = "round"; x.strokeStyle = "#1b1b1b"; x.strokeText(s, px, py);
+          x.fillStyle = "#fff"; x.fillText(s, px, py);
+        }
+        function blk(px, py, w, h) {
+          x.fillStyle = "#4f8a34"; x.fillRect(px, py, w, h);
+          x.fillStyle = "#7dc24b"; x.fillRect(px + 6, py, 10, h);
+          x.fillStyle = "#35621f"; x.fillRect(px + w - 12, py, 12, h);
+          x.strokeStyle = "#1f3a12"; x.lineWidth = 3; x.strokeRect(px, py, w, h);
+        }
+        var SPR = [
+          "..KKKKK.....",
+          ".KWWWWWK....",
+          ".KWGGGWK....",
+          ".KWWWWWKKKKK",
+          ".KWWWWWWWWWK",
+          ".KKKWWWWWWWK",
+          "...KWWWWWWK.",
+          "....KWWWWK..",
+          "....KGGGGK..",
+          "...KKKKKKKK."
+        ];
+        var COL = { K: "#1b1b1b", W: "#ffffff", G: "#c5d3dc" };
+
+        function draw() {
+          x.fillStyle = "#bfe3ee"; x.fillRect(0, 0, W, H);
+          x.strokeStyle = "rgba(255,255,255,.6)"; x.lineWidth = 2;
+          var ox = -(gx * 0.4) % 60;
+          x.beginPath();
+          for (var i = 0; i < 8; i++) { x.moveTo(ox + i * 60, 0); x.lineTo(ox + i * 60, H - G); }
+          for (var j = 0; j < 11; j++) { x.moveTo(0, j * 60); x.lineTo(W, j * 60); }
+          x.stroke();
+
+          for (var a = 0; a < pipes.length; a++) {
+            var p = pipes[a];
+            blk(p.x, -4, PW, p.g - 28 + 4);
+            blk(p.x - 6, p.g - 28, PW + 12, 28);
+            blk(p.x - 6, p.g + GAP, PW + 12, 28);
+            blk(p.x, p.g + GAP + 28, PW, H - G - (p.g + GAP + 28) + 4);
+          }
+
+          for (var r = 0; r < 2; r++) for (var b = -1; b < 10; b++) {
+            x.fillStyle = (b + r) % 2 ? "#f2f2f2" : "#5b6b7c";
+            x.fillRect(b * 40 - gx % 80, H - G + r * 40, 40, 40);
+          }
+          x.fillStyle = "#1b1b1b"; x.fillRect(0, H - G, W, 4);
+
+          for (var d = 0; d < parts.length; d++) { var q = parts[d]; x.globalAlpha = q.l; x.fillStyle = "#6cc6f0"; x.fillRect(q.x, q.y, 5, 5); }
+          x.globalAlpha = 1;
+
+          x.save();
+          x.translate(BX + BW / 2, y + BH / 2); x.rotate(rot); x.translate(-BW / 2, -BH / 2);
+          for (var rr = 0; rr < SPR.length; rr++) for (var kk = 0; kk < 12; kk++) {
+            var ch = SPR[rr][kk]; if (ch === ".") continue;
+            x.fillStyle = COL[ch]; x.fillRect(kk * 4, rr * 4, 4, 4);
+          }
+          var up = Math.floor(fr / 6) % 2;
+          x.fillStyle = "#dff3ff"; x.strokeStyle = "#1b1b1b"; x.lineWidth = 3;
+          x.fillRect(8, up ? -6 : 4, 18, 8); x.strokeRect(8, up ? -6 : 4, 18, 8);
+          x.fillStyle = "#fff"; x.fillRect(32, 4, 10, 10); x.strokeRect(32, 4, 10, 10);
+          x.fillStyle = "#1b1b1b"; x.fillRect(37, 7, 4, 4);
+          x.restore();
+
+          if (st !== "ready") tx(score, W / 2, 90, 52);
+          if (st === "ready") {
+            tx("FLAPPY", W / 2, 150, 44); tx("TOILET", W / 2, 200, 44);
+            tx("Touche pour voler", W / 2, H - G - 60, 20);
+            tx("Record : " + best, W / 2, H - G - 30, 16);
+          }
+          if (st === "dead") {
+            tx("CHASSE TIRÉE !", W / 2, 230, 28);
+            tx("Score : " + score, W / 2, 280, 24);
+            tx("Record : " + best, W / 2, 315, 20);
+            if (performance.now() - dead > 600) tx("Touche pour rejouer", W / 2, 370, 18);
+          }
+          if (flash > 0) { x.fillStyle = "rgba(255,255,255," + flash + ")"; x.fillRect(0, 0, W, H); }
+        }
+
+        var rafId = null, last = 0;
+        function loop(t) {
+          var dt = Math.min((t - last) / 16.67 || 1, 2.5); last = t; fr += dt;
+          step(dt); draw();
+          rafId = requestAnimationFrame(loop);
+        }
+
+        // Une tape = un vol, quel que soit l'événement qui l'a livrée
+        // (pointerdown, touchstart, mousedown ou click), dédoublonnée.
+        var lastTap = 0, lastPointerTap = 0;
+        function tapFlap(e) {
+          var n = performance.now();
+          if (n - lastTap < 90) return;
+          lastTap = n; lastPointerTap = n;
+          if (e && e.preventDefault) e.preventDefault();
+          flap();
+        }
+        function tapClick() {
+          var n = performance.now();
+          if (n - lastPointerTap < 1000 || n - lastTap < 90) return;
+          lastTap = n;
+          flap();
+        }
+
+        return {
+          demarrer: function () {
+            reset();
+            last = 0;
+            if (rafId === null) rafId = requestAnimationFrame(loop);
+            draw();
+          },
+          arreter: function () {
+            if (rafId !== null) cancelAnimationFrame(rafId);
+            rafId = null;
+          },
+          tape: tapFlap,
+          tapeClick: tapClick
+        };
+      })();
+      // ----- Code 3 : Toilet Ninja (page autonome, telle quelle) -----
+      var CODE_JEU_3 = `<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Toilet Ninja</title>
+<style>
+:root{color-scheme:dark;--tile:#1b4a63;--grout:#2f6f8c;--paper:#fff8e7;--gold:#ffd23f;--brown:#7b4a26}
+html,body{height:100%;margin:0;background:var(--tile);color:var(--paper);font-family:"Trebuchet MS","Segoe UI",sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.ov{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:rgba(10,30,44,.82);gap:12px}
+.ov.h{display:none}
+h1{margin:0;font-size:clamp(38px,11vw,72px);line-height:1;letter-spacing:-1px;transform:rotate(-3deg);color:var(--gold);text-shadow:4px 4px 0 var(--brown)}
+p{margin:0;max-width:30ch;font-size:18px;line-height:1.4}
+.big{font-size:56px;font-weight:800;color:var(--gold)}
+button{font:inherit;font-size:22px;font-weight:800;padding:14px 34px;border:0;border-radius:999px;background:var(--gold);color:#3b2410;box-shadow:0 5px 0 var(--brown);cursor:pointer;margin-top:10px}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--brown)}
+.legend{font-size:34px;letter-spacing:6px}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div class="ov" id="menu">
+  <div class="legend">🧻💩🦆</div>
+  <h1>Toilet Ninja</h1>
+  <p>Tranche tout ce qui passe dans les WC. Évite les bombes 💣 et ne laisse pas tomber trop de trucs !</p>
+  <button id="play">Tirer la chasse</button>
+</div>
+
+<div class="ov h" id="over">
+  <h1 id="ot">Bouché !</h1>
+  <div class="big" id="os">0</div>
+  <p id="ob"></p>
+  <button id="again">Rejouer</button>
+</div>
+
+<script>
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+let W,H;
+function rs(){const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}
+addEventListener('resize',rs);rs();
+
+const GOOD=[['💩',10],['🧻',5],['🪠',8],['🦆',20],['🧼',5]];
+const SOUND={ok:0};
+let items=[],halves=[],parts=[],texts=[],trail=[];
+let score=0,lives=3,state='menu',best=0,spawnT=0,swipe=0,shake=0,flash=0,last=0,lastPt=null,down=false;
+try{best=+localStorage.getItem('toiletNinjaBest')||0}catch(e){}
+
+let ac=null;
+function tone(f1,f2,d,type,v){
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
+    o.type=type||'sine';o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);
+    g.gain.setValueAtTime(v||.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
+    o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d);
+  }catch(e){}
+}
+const buzz=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
+
+const R=()=>Math.min(W,H)*.075+16;
+const G=()=>H*1.5;
+
+function spawn(){
+  const n=1+((Math.random()*(1+Math.min(score/150,2)))|0);
+  for(let i=0;i<n;i++){
+    const bomb=Math.random()<Math.min(.1+score/1200,.25);
+    const g=bomb?['💣',0]:GOOD[(Math.random()*GOOD.length)|0];
+    const x=W*(.15+Math.random()*.7),h=H*(.55+Math.random()*.3);
+    items.push({x,y:H+40,vx:(W/2-x)*.35+(Math.random()-.5)*W*.2,vy:-Math.sqrt(2*G()*h),e:g[0],p:g[1],bomb,r:R(),rot:0,vr:(Math.random()-.5)*6});
+  }
+}
+
+function distSeg(ax,ay,bx,by,px,py){
+  const dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy;
+  let t=l?((px-ax)*dx+(py-ay)*dy)/l:0;t=Math.max(0,Math.min(1,t));
+  return Math.hypot(ax+t*dx-px,ay+t*dy-py);
+}
+
+function splat(x,y,col,n){
+  for(let i=0;i<n;i++){
+    const a=Math.random()*6.283,s=80+Math.random()*320;
+    parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-100,r:3+Math.random()*6,life:.5+Math.random()*.5,col});
+  }
+}
+function pop(x,y,s,col){texts.push({x,y,s,col:col||'#fff',life:1})}
+
+function cut(it){
+  it.dead=true;
+  if(it.bomb){
+    flash=1;shake=1;splat(it.x,it.y,'#ff7a1a',40);tone(200,30,.5,'sawtooth',.25);buzz(200);
+    pop(it.x,it.y,'BOUM !','#ff6b3d');
+    setTimeout(()=>end('Ça a pété !'),500);
+    state='dying';return;
+  }
+  swipe++;
+  const mult=1+Math.floor(swipe/3);
+  const pts=it.p*mult;score+=pts;
+  halves.push({x:it.x,y:it.y,vx:it.vx-120,vy:it.vy,e:it.e,r:it.r,rot:it.rot,vr:it.vr-3,side:-1,life:1.2});
+  halves.push({x:it.x,y:it.y,vx:it.vx+120,vy:it.vy,e:it.e,r:it.r,rot:it.rot,vr:it.vr+3,side:1,life:1.2});
+  splat(it.x,it.y,it.e==='💩'?'#8a5a2b':it.e==='🦆'?'#ffd23f':'#e8f6ff',it.e==='💩'?22:14);
+  pop(it.x,it.y-it.r,'+'+pts,it.e==='🦆'?'#ffd23f':'#fff');
+  if(it.e==='💩')tone(150,60,.18,'sawtooth',.2);
+  else if(it.e==='🦆')tone(700,1100,.15,'square',.12);
+  else tone(500+swipe*60,900+swipe*60,.1,'triangle',.15);
+  buzz(15);
+}
+
+function end(msg){
+  state='over';
+  if(score>best){best=score;try{localStorage.setItem('toiletNinjaBest',best)}catch(e){}}
+  document.getElementById('ot').textContent=msg;
+  document.getElementById('os').textContent=score;
+  document.getElementById('ob').textContent='Record : '+best;
+  document.getElementById('over').classList.remove('h');
+}
+
+function start(){
+  items=[];halves=[];parts=[];texts=[];trail=[];score=0;lives=3;spawnT=.3;swipe=0;shake=0;flash=0;
+  state='play';
+  document.getElementById('menu').classList.add('h');
+  document.getElementById('over').classList.add('h');
+  tone(300,600,.2,'triangle',.15);
+}
+document.getElementById('play').onclick=start;
+document.getElementById('again').onclick=start;
+
+function ptr(e,type){
+  const x=e.clientX,y=e.clientY;
+  if(type==='down'){down=true;swipe=0;trail=[{x,y,t:performance.now()}];lastPt={x,y};return}
+  if(type==='up'){
+    down=false;
+    if(swipe>=3&&state==='play'){
+      const b=swipe*5;score+=b;flash=.5;tone(900,200,.4,'sawtooth',.12);
+      pop(lastPt.x,lastPt.y-50,'CHASSE D\\'EAU x'+swipe+' ! +'+b,'#7fdcff');
+    }
+    swipe=0;lastPt=null;return;
+  }
+  if(!down||!lastPt)return;
+  trail.push({x,y,t:performance.now()});
+  if(state==='play'){
+    for(const it of items){
+      if(!it.dead&&distSeg(lastPt.x,lastPt.y,x,y,it.x,it.y)<it.r)cut(it);
+    }
+  }
+  lastPt={x,y};
+}
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptr(e,'down')});
+cv.addEventListener('pointermove',e=>ptr(e,'move'));
+cv.addEventListener('pointerup',e=>ptr(e,'up'));
+cv.addEventListener('pointercancel',e=>ptr(e,'up'));
+
+function update(dt){
+  const g=G();
+  if(state==='play'){
+    spawnT-=dt;
+    if(spawnT<=0){spawn();spawnT=Math.max(.5,1.2-score/400)+Math.random()*.3}
+  }
+  for(const it of items){
+    it.vy+=g*dt;it.x+=it.vx*dt;it.y+=it.vy*dt;it.rot+=it.vr*dt;
+    if(it.y>H+60&&it.vy>0){
+      it.dead=true;
+      if(!it.bomb&&state==='play'){
+        lives--;shake=.4;tone(180,90,.25,'sine',.15);buzz(60);
+        pop(Math.max(40,Math.min(W-40,it.x)),H-60,'Raté !','#ff8f8f');
+        if(lives<=0){state='dying';setTimeout(()=>end('Débordement !'),300)}
+      }
+    }
+  }
+  items=items.filter(i=>!i.dead);
+  for(const h of halves){h.vy+=g*dt;h.x+=h.vx*dt;h.y+=h.vy*dt;h.rot+=h.vr*dt;h.life-=dt}
+  halves=halves.filter(h=>h.life>0&&h.y<H+100);
+  for(const p of parts){p.vy+=g*.6*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt}
+  parts=parts.filter(p=>p.life>0);
+  for(const t of texts){t.y-=40*dt;t.life-=dt}
+  texts=texts.filter(t=>t.life>0);
+  const now=performance.now();
+  trail=trail.filter(p=>now-p.t<160);
+  shake=Math.max(0,shake-dt*2);flash=Math.max(0,flash-dt*2);
+}
+
+function drawEmoji(e,x,y,r,rot,side){
+  ctx.save();ctx.translate(x,y);ctx.rotate(rot);
+  if(side){ctx.beginPath();ctx.rect(side<0?-r*1.2:0,-r*1.2,r*1.2,r*2.4);ctx.clip();ctx.translate(side*r*.12,0)}
+  ctx.font=(r*2)+'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(e,0,r*.08);
+  ctx.restore();
+}
+
+function draw(){
+  ctx.save();
+  if(shake>0)ctx.translate((Math.random()-.5)*shake*16,(Math.random()-.5)*shake*16);
+  ctx.fillStyle='#1b4a63';ctx.fillRect(-20,-20,W+40,H+40);
+  ctx.strokeStyle='#2f6f8c';ctx.lineWidth=2;
+  const s=Math.max(56,W/9);
+  ctx.beginPath();
+  for(let x=0;x<=W;x+=s){ctx.moveTo(x,0);ctx.lineTo(x,H)}
+  for(let y=0;y<=H;y+=s){ctx.moveTo(0,y);ctx.lineTo(W,y)}
+  ctx.stroke();
+
+  for(const p of parts){ctx.globalAlpha=Math.min(1,p.life*2);ctx.fillStyle=p.col;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fill()}
+  ctx.globalAlpha=1;
+  for(const h of halves){ctx.globalAlpha=Math.min(1,h.life*2);drawEmoji(h.e,h.x,h.y,h.r,h.rot,h.side)}
+  ctx.globalAlpha=1;
+  for(const it of items)drawEmoji(it.e,it.x,it.y,it.r,it.rot,0);
+
+  if(trail.length>1){
+    const now=performance.now();
+    ctx.lineCap='round';
+    for(let i=1;i<trail.length;i++){
+      const a=1-(now-trail[i].t)/160;
+      ctx.strokeStyle='rgba(255,248,231,'+Math.max(0,a)+')';
+      ctx.lineWidth=3+a*9;
+      ctx.beginPath();ctx.moveTo(trail[i-1].x,trail[i-1].y);ctx.lineTo(trail[i].x,trail[i].y);ctx.stroke();
+    }
+  }
+
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  for(const t of texts){
+    ctx.globalAlpha=Math.min(1,t.life*2);
+    ctx.font='800 '+(t.s.length>8?24:30)+'px "Trebuchet MS",sans-serif';
+    ctx.lineWidth=5;ctx.strokeStyle='#3b2410';ctx.strokeText(t.s,t.x,t.y);
+    ctx.fillStyle=t.col;ctx.fillText(t.s,t.x,t.y);
+  }
+  ctx.globalAlpha=1;
+
+  if(flash>0){ctx.fillStyle='rgba(255,255,255,'+flash*.5+')';ctx.fillRect(0,0,W,H)}
+  ctx.restore();
+
+  if(state==='play'||state==='dying'){
+    const top=Math.max(20,parseFloat(getComputedStyle(document.documentElement).paddingTop)||0)+22;
+    ctx.textAlign='left';ctx.font='800 34px "Trebuchet MS",sans-serif';
+    ctx.lineWidth=6;ctx.strokeStyle='#3b2410';ctx.strokeText(score,18,top);
+    ctx.fillStyle='#ffd23f';ctx.fillText(score,18,top);
+    ctx.textAlign='right';ctx.font='28px sans-serif';
+    for(let i=0;i<3;i++){ctx.globalAlpha=i<lives?1:.2;ctx.fillText('🧻',W-18-i*36,top)}
+    ctx.globalAlpha=1;
+  }
+}
+
+function loop(t){
+  const dt=Math.min(.033,(t-last)/1000||0);last=t;
+  if(state!=='over'){update(dt)}else{update(dt)}
+  draw();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+<\/script>
+</body>
+</html>`;
+
+      function actionBouton1() {
+        // 👉 Ouvre Toilet Kart 3D en plein écran
+        var zone = document.getElementById("jeu-1");
+        var cadre = document.getElementById("jeu-1-cadre");
+        zone.hidden = false;
+        document.body.classList.add("jeu-ouvert");
+        cadre.srcdoc = CODE_JEU_1;
+        cadre.addEventListener("load", function () {
+          if (cadre.contentWindow) cadre.contentWindow.focus();
+        }, { once: true });
+      }
+
+      function fermerJeu1() {
+        var zone = document.getElementById("jeu-1");
+        var cadre = document.getElementById("jeu-1-cadre");
+        cadre.removeAttribute("srcdoc");
+        cadre.src = "about:blank";
+        zone.hidden = true;
+        document.body.classList.remove("jeu-ouvert");
+        document.getElementById("bouton-1").focus();
+      }
+
+      document.getElementById("retour-menu").addEventListener("click", fermerJeu1);
+
+      function actionBouton2() {
+        // 👉 Ouvre Flappy Toilet en plein écran (intégré à la page,
+        // sans iframe, pour que les tapes arrivent toujours au jeu)
+        var zone = document.getElementById("jeu-2");
+        zone.hidden = false;
+        document.body.classList.add("jeu-ouvert");
+        flappy.demarrer();
+        document.getElementById("zone-tape-flappy").focus();
+      }
+
+      function fermerJeu2() {
+        var zone = document.getElementById("jeu-2");
+        flappy.arreter();
+        zone.hidden = true;
+        document.body.classList.remove("jeu-ouvert");
+        document.getElementById("bouton-2").focus();
+      }
+
+      document.getElementById("retour-menu-2").addEventListener("click", fermerJeu2);
+
+      // Tapes Flappy : la zone plein écran (sous le bouton Menu) capte
+      // pointerdown, touchstart, mousedown et click, et fait voler la
+      // toilette directement, dans le même document que le jeu.
+      var zoneTapeFlappy = document.getElementById("zone-tape-flappy");
+      zoneTapeFlappy.addEventListener("pointerdown", flappy.tape);
+      zoneTapeFlappy.addEventListener("touchstart", flappy.tape, { passive: false });
+      zoneTapeFlappy.addEventListener("mousedown", flappy.tape);
+      zoneTapeFlappy.addEventListener("click", flappy.tapeClick);
+
+      // Clavier : espace / flèche haut / W font aussi voler la toilette.
+      document.addEventListener("keydown", function (e) {
+        if (
+          !document.getElementById("jeu-2").hidden &&
+          ["Space", "ArrowUp", "KeyW"].includes(e.code)
+        ) {
+          e.preventDefault();
+          if (!e.repeat) flappy.tape();
+        }
+      });
+      function actionBouton3() {
+        // 👉 Ouvre Toilet Ninja en plein écran
+        var zone = document.getElementById("jeu-3");
+        var cadre = document.getElementById("jeu-3-cadre");
+        zone.hidden = false;
+        document.body.classList.add("jeu-ouvert");
+        cadre.srcdoc = CODE_JEU_3;
+        cadre.addEventListener("load", function () {
+          if (cadre.contentWindow) cadre.contentWindow.focus();
+        }, { once: true });
+      }
+
+      function fermerJeu3() {
+        var zone = document.getElementById("jeu-3");
+        var cadre = document.getElementById("jeu-3-cadre");
+        cadre.removeAttribute("srcdoc");
+        cadre.src = "about:blank";
+        zone.hidden = true;
+        document.body.classList.remove("jeu-ouvert");
+        document.getElementById("bouton-3").focus();
+      }
+
+      document.getElementById("retour-menu-3").addEventListener("click", fermerJeu3);
+
+      // ---------- Branchement des clics ----------
+      document.getElementById("bouton-1").addEventListener("click", actionBouton1);
+      document.getElementById("bouton-2").addEventListener("click", actionBouton2);
+      document.getElementById("bouton-3").addEventListener("click", actionBouton3);
+
+    </script>
+  </body>
+</html>
